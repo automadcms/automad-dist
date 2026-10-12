@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'automad/automad',
-        'pretty_version' => '2.0.0-beta.61',
-        'version' => '2.0.0.0-beta61',
-        'reference' => 'be0fddb458b13077fd97a1fbd8794d621a59fc1a',
+        'pretty_version' => '2.0.0-beta.62',
+        'version' => '2.0.0.0-beta62',
+        'reference' => '45addf8e3af8393b1d735635597d6786cfd2f0d1',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'automad/automad' => array(
-            'pretty_version' => '2.0.0-beta.61',
-            'version' => '2.0.0.0-beta61',
-            'reference' => 'be0fddb458b13077fd97a1fbd8794d621a59fc1a',
+            'pretty_version' => '2.0.0-beta.62',
+            'version' => '2.0.0.0-beta62',
+            'reference' => '45addf8e3af8393b1d735635597d6786cfd2f0d1',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
