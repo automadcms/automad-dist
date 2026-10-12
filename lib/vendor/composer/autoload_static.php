@@ -4,13 +4,12 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitc4000c56d9e08a732fc22690ce4ad25f
+class ComposerStaticInit0735552dab0959b8e531f802d89c9db0
 {
     public static $files = array (
+        '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
         'e69f7f6ee287b969198c3c9d6777bd38' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/bootstrap.php',
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
-        '25072dd6e2470089de65ae7bf11d3109' => __DIR__ . '/..' . '/symfony/polyfill-php72/bootstrap.php',
-        '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
         'f598d06aa772fa33d905e87be6398fb1' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/bootstrap.php',
         '662a729f963d39afe703c9d9b7ab4a8c' => __DIR__ . '/..' . '/symfony/polyfill-php83/bootstrap.php',
         '09f6b20656683369174dd6fa83b7e5fb' => __DIR__ . '/..' . '/symfony/polyfill-uuid/bootstrap.php',
@@ -31,7 +30,6 @@ class ComposerStaticInitc4000c56d9e08a732fc22690ce4ad25f
         array (
             'Symfony\\Polyfill\\Uuid\\' => 22,
             'Symfony\\Polyfill\\Php83\\' => 23,
-            'Symfony\\Polyfill\\Php72\\' => 23,
             'Symfony\\Polyfill\\Mbstring\\' => 26,
             'Symfony\\Polyfill\\Intl\\Normalizer\\' => 33,
             'Symfony\\Polyfill\\Intl\\Idn\\' => 26,
@@ -118,10 +116,6 @@ class ComposerStaticInitc4000c56d9e08a732fc22690ce4ad25f
         'Symfony\\Polyfill\\Php83\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php83',
-        ),
-        'Symfony\\Polyfill\\Php72\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/symfony/polyfill-php72',
         ),
         'Symfony\\Polyfill\\Mbstring\\' =>
         array (
@@ -298,9 +292,9 @@ class ComposerStaticInitc4000c56d9e08a732fc22690ce4ad25f
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitc4000c56d9e08a732fc22690ce4ad25f::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitc4000c56d9e08a732fc22690ce4ad25f::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitc4000c56d9e08a732fc22690ce4ad25f::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit0735552dab0959b8e531f802d89c9db0::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit0735552dab0959b8e531f802d89c9db0::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit0735552dab0959b8e531f802d89c9db0::$classMap;
 
         }, null, ClassLoader::class);
     }
