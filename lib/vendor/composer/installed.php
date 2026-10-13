@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'automad/lib',
-        'pretty_version' => '2.0.0-beta.62',
-        'version' => '2.0.0.0-beta62',
-        'reference' => '45addf8e3af8393b1d735635597d6786cfd2f0d1',
+        'pretty_version' => '2.0.0-beta.63',
+        'version' => '2.0.0.0-beta63',
+        'reference' => '00a2330edfc10819744825798280f868a64972fa',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,9 +22,9 @@
             'dev_requirement' => false,
         ),
         'automad/lib' => array(
-            'pretty_version' => '2.0.0-beta.62',
-            'version' => '2.0.0.0-beta62',
-            'reference' => '45addf8e3af8393b1d735635597d6786cfd2f0d1',
+            'pretty_version' => '2.0.0-beta.63',
+            'version' => '2.0.0.0-beta63',
+            'reference' => '00a2330edfc10819744825798280f868a64972fa',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
