@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'automad/lib',
-        'pretty_version' => '2.0.0-beta.68',
-        'version' => '2.0.0.0-beta68',
-        'reference' => '794b1c1707de9149a1146d19dde960213d115fdd',
+        'pretty_version' => '2.0.0-beta.69',
+        'version' => '2.0.0.0-beta69',
+        'reference' => 'db67b09c92d6ef9fdad6784b03d87bf44dc4f6fc',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'automad/language-packs' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '2b46307a83190c550626c61f2d400e20c1819da6',
+            'reference' => '24507b460641d4e3cf8155efa15319c4af0cc9e5',
             'type' => 'library',
             'install_path' => __DIR__ . '/../automad/language-packs',
             'aliases' => array(
@@ -22,9 +22,9 @@
             'dev_requirement' => false,
         ),
         'automad/lib' => array(
-            'pretty_version' => '2.0.0-beta.68',
-            'version' => '2.0.0.0-beta68',
-            'reference' => '794b1c1707de9149a1146d19dde960213d115fdd',
+            'pretty_version' => '2.0.0-beta.69',
+            'version' => '2.0.0.0-beta69',
+            'reference' => 'db67b09c92d6ef9fdad6784b03d87bf44dc4f6fc',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
