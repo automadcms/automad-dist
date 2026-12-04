@@ -52,23 +52,23 @@
         },
         {
             "name": "automad/standard-lite",
-            "version": "0.2.9",
-            "version_normalized": "0.2.9.0",
+            "version": "0.3.0",
+            "version_normalized": "0.3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/automadcms/automad-standard-lite.git",
-                "reference": "6ba871ffe2f9c82231ff06cb11f53256ac8c95c4"
+                "reference": "e457775f3a4d330d21579970595239d099fc0f14"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/automadcms/automad-standard-lite/zipball/6ba871ffe2f9c82231ff06cb11f53256ac8c95c4",
-                "reference": "6ba871ffe2f9c82231ff06cb11f53256ac8c95c4",
+                "url": "https://api.github.com/repos/automadcms/automad-standard-lite/zipball/e457775f3a4d330d21579970595239d099fc0f14",
+                "reference": "e457775f3a4d330d21579970595239d099fc0f14",
                 "shasum": ""
             },
             "require": {
                 "automad/package-installer": "^1.1 || dev-master"
             },
-            "time": "2026-11-27T18:04:53+00:00",
+            "time": "2026-12-04T19:28:37+00:00",
             "type": "automad-package",
             "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
@@ -91,7 +91,7 @@
             ],
             "support": {
                 "issues": "https://github.com/automadcms/automad-standard-lite/issues",
-                "source": "https://github.com/automadcms/automad-standard-lite/tree/0.2.9"
+                "source": "https://github.com/automadcms/automad-standard-lite/tree/0.3.0"
             },
             "funding": [
                 {
