@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'automad/automad',
-        'pretty_version' => '2.0.0-beta.75',
-        'version' => '2.0.0.0-beta75',
-        'reference' => '3eac243f1db483d9c3141bfcb63a2c7b2bc90dd3',
+        'pretty_version' => '2.0.0-beta.76',
+        'version' => '2.0.0.0-beta76',
+        'reference' => '575852e474a0e500df3f90738bf25d257824de8a',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'automad/automad' => array(
-            'pretty_version' => '2.0.0-beta.75',
-            'version' => '2.0.0.0-beta75',
-            'reference' => '3eac243f1db483d9c3141bfcb63a2c7b2bc90dd3',
+            'pretty_version' => '2.0.0-beta.76',
+            'version' => '2.0.0.0-beta76',
+            'reference' => '575852e474a0e500df3f90738bf25d257824de8a',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -29,9 +29,9 @@
             'dev_requirement' => false,
         ),
         'automad/standard-lite' => array(
-            'pretty_version' => '0.3.0',
-            'version' => '0.3.0.0',
-            'reference' => 'e457775f3a4d330d21579970595239d099fc0f14',
+            'pretty_version' => '0.3.1',
+            'version' => '0.3.1.0',
+            'reference' => '75d04dec65a3678da2fbe28057da1b0378403799',
             'type' => 'automad-package',
             'install_path' => __DIR__ . '/../../packages/automad/standard-lite',
             'aliases' => array(),
