@@ -13,7 +13,8 @@
 #    GitLab refuses to delete its default branch.
 #
 # 2. Create a GitLab access token with the "write_repository" scope. It is
-#    recommended to create a service account for this.
+#    recommended to create a service account for this. This service account
+#    must be added as "Maintainer" to the project.
 #
 # 3. On GitLab, allow force pushes to protected branches
 #    (Settings > Repository > Protected branches > "Allowed to force push")
