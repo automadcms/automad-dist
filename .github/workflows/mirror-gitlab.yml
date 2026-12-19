@@ -1,0 +1,90 @@
+# Mirror this repository to GitLab
+#
+# This workflow keeps a GitLab repository as an exact mirror of this GitHub
+# repository, including all branches and tags. Branches and tags that are
+# deleted here are also deleted on GitLab, and all updates are force-pushed.
+#
+# Setup
+# -----
+#
+# 1. Create the target project on GitLab. Ideally create it empty (without a
+#    README or any initial commit). If it already has content, make sure its
+#    default branch has the same name as the default branch on GitHub, since
+#    GitLab refuses to delete its default branch.
+#
+# 2. Create a GitLab access token with the "write_repository" scope. It is
+#    recommended to create a service account for this.
+#
+# 3. On GitLab, allow force pushes to protected branches
+#    (Settings > Repository > Protected branches > "Allowed to force push")
+#    or unprotect them. Otherwise forced updates and deletions are rejected.
+#    The same applies to protected tags (Settings > Repository > Protected tags).
+#
+# 4. On GitHub, add the token as a repository secret named GITLAB_TOKEN
+#    (Settings > Secrets and variables > Actions > New repository secret).
+#
+# 5. Set GITLAB_HOST and GITLAB_REPO in the "env" section below. Self-hosted
+#    GitLab instances are supported by changing GITLAB_HOST.
+#
+# 6. Run the workflow once manually (Actions > Mirror to GitLab > Run workflow)
+#    to do the initial sync. Afterwards it runs automatically on every push and
+#    on every branch or tag deletion.
+
+name: 'Mirror to GitLab'
+
+env:
+  # The GitLab host, without protocol, e.g. gitlab.com or gitlab.example.com.
+  GITLAB_HOST: 'gitlab.com'
+  # The project path on GitLab, without ".git", e.g. group/project.
+  GITLAB_REPO: 'automad/automad-dist'
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Run mirror jobs one after another, so that a quick sequence of pushes and
+# deletions always ends with GitLab in the latest state.
+concurrency:
+  group: gitlab-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check token
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          if [ -z "$GITLAB_TOKEN" ]; then
+            echo "::error::The GITLAB_TOKEN secret is not set. See the setup instructions at the top of this workflow file."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Fetch all branches and tags
+        run: |
+          git fetch --prune origin \
+            '+refs/heads/*:refs/remotes/origin/*' \
+            '+refs/tags/*:refs/tags/*'
+          # Don't push the symbolic origin/HEAD as a branch named "HEAD".
+          git remote set-head origin -d || true
+
+      - name: Push to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          git push --prune --force \
+            "https://oauth2:${GITLAB_TOKEN}@${GITLAB_HOST}/${GITLAB_REPO}.git" \
+            '+refs/remotes/origin/*:refs/heads/*' \
+            '+refs/tags/*:refs/tags/*'
