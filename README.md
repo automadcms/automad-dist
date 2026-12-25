@@ -18,6 +18,10 @@ Since the content of this repository is generated automatically and only serves 
 
 Take a look at the [documentation](https://automad.org) to get started with Automad.
 
+## Mirror
+
+This repository is mirrored to [GitLab](https://gitlab.com/automad/automad-dist). All branches and tags are synced automatically, including deletions. Updates are never force-pushed. The setup is documented in the [workflow file](.github/workflows/mirror-gitlab.yml).
+
 ## Community
 
 Join the community, ask questions or start a discussion on the Automad [discussion platform](https://github.com/orgs/automadcms/discussions).

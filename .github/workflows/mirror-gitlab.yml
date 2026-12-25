@@ -1,33 +1,47 @@
 # Mirror this repository to GitLab
 #
-# This workflow keeps a GitLab repository as an exact mirror of this GitHub
-# repository, including all branches and tags. Branches and tags that are
-# deleted here are also deleted on GitLab, and all updates are force-pushed.
+# This workflow mirrors all branches and tags of this GitHub repository to a
+# GitLab repository. Branches and tags that are deleted here are also deleted on
+# GitLab.
+#
+# Updates are never force-pushed. When a branch is rewritten or a tag is moved on
+# GitHub, GitLab rejects that update and the job fails, while all other branches
+# and tags are still synced. The job keeps failing until the rejected branch or
+# tag is fixed by hand on GitLab.
 #
 # Setup
 # -----
 #
-# 1. Create the target project on GitLab. Ideally create it empty (without a
-#    README or any initial commit). If it already has content, make sure its
-#    default branch has the same name as the default branch on GitHub, since
-#    GitLab refuses to delete its default branch.
+# 1. Create the target project on GitLab. It must be empty (without a README or
+#    any initial commit), since unrelated history is never overwritten.
 #
-# 2. Create a GitLab access token with the "write_repository" scope. It is
-#    recommended to create a service account for this. This service account
-#    must be added as "Maintainer" to the project.
+# 2. Generate a dedicated SSH key pair without a passphrase:
 #
-# 3. On GitLab, allow force pushes to protected branches
-#    (Settings > Repository > Protected branches > "Allowed to force push")
-#    or unprotect them. Otherwise forced updates and deletions are rejected.
-#    The same applies to protected tags (Settings > Repository > Protected tags).
+#    ssh-keygen -t ed25519 -N '' -C 'github-mirror' -f gitlab-mirror
 #
-# 4. On GitHub, add the token as a repository secret named GITLAB_TOKEN
+# 3. On GitLab, add the public key (gitlab-mirror.pub) as a deploy key and enable
+#    "Grant write permissions to this key"
+#    (Settings > Repository > Deploy keys > Add new key).
+#    The owner of the deploy key must be a member of the project. It is
+#    recommended to use a service account for this.
+#
+# 4. On GitLab, add the deploy key to "Allowed to push and merge" for all
+#    protected branches (Settings > Repository > Branch rules) and allow it to
+#    create protected tags, if there are any (Settings > Repository > Protected
+#    tags). Keep "Allowed to force push" disabled.
+#    Note that GitLab doesn't allow deleting protected branches using Git. They
+#    have to be deleted in the GitLab UI instead.
+#
+# 5. On GitHub, add the content of the private key file (gitlab-mirror) as a
+#    repository secret named GITLAB_SSH_KEY
 #    (Settings > Secrets and variables > Actions > New repository secret).
+#    Delete the local key files afterwards.
 #
-# 5. Set GITLAB_HOST and GITLAB_REPO in the "env" section below. Self-hosted
-#    GitLab instances are supported by changing GITLAB_HOST.
+# 6. Set GITLAB_HOST, GITLAB_REPO and GITLAB_KNOWN_HOSTS in the "env" section
+#    below. Self-hosted GitLab instances are supported by changing GITLAB_HOST
+#    along with GITLAB_KNOWN_HOSTS.
 #
-# 6. Run the workflow once manually (Actions > Mirror to GitLab > Run workflow)
+# 7. Run the workflow once manually (Actions > Mirror to GitLab > Run workflow)
 #    to do the initial sync. Afterwards it runs automatically on every push and
 #    on every branch or tag deletion.
 
@@ -38,6 +52,9 @@ env:
   GITLAB_HOST: 'gitlab.com'
   # The project path on GitLab, without ".git", e.g. group/project.
   GITLAB_REPO: 'automad/automad-dist'
+  # The public SSH host key of GITLAB_HOST in the known_hosts format. The keys for
+  # gitlab.com are published at https://docs.gitlab.com/user/gitlab_com/.
+  GITLAB_KNOWN_HOSTS: 'gitlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAfuCHKVTjquxvt6CM6tdG4SLp1Btn/nOeHHE5UOzRdf'
 
 on:
   push:
@@ -59,12 +76,12 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
-      - name: Check token
+      - name: Check SSH key
         env:
-          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
         run: |
-          if [ -z "$GITLAB_TOKEN" ]; then
-            echo "::error::The GITLAB_TOKEN secret is not set. See the setup instructions at the top of this workflow file."
+          if [ -z "$GITLAB_SSH_KEY" ]; then
+            echo "::error::The GITLAB_SSH_KEY secret is not set. See the setup instructions at the top of this workflow file."
             exit 1
           fi
 
@@ -73,6 +90,7 @@ jobs:
         with:
           fetch-depth: 0
 
+      # The "+" prefixes only affect the temporary clone on the runner.
       - name: Fetch all branches and tags
         run: |
           git fetch --prune origin \
@@ -83,9 +101,17 @@ jobs:
 
       - name: Push to GitLab
         env:
-          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
         run: |
-          git push --prune --force \
-            "https://oauth2:${GITLAB_TOKEN}@${GITLAB_HOST}/${GITLAB_REPO}.git" \
-            '+refs/remotes/origin/*:refs/heads/*' \
-            '+refs/tags/*:refs/tags/*'
+          umask 077
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$GITLAB_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$GITLAB_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $ssh_dir/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$ssh_dir/known_hosts"
+
+          # Never add --force or a "+" refspec prefix here.
+          git push --prune \
+            "ssh://git@${GITLAB_HOST}/${GITLAB_REPO}.git" \
+            'refs/remotes/origin/*:refs/heads/*' \
+            'refs/tags/*:refs/tags/*'
