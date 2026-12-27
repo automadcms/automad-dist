@@ -2,26 +2,16 @@
     "packages": [
         {
             "name": "automad/package-installer",
-            "version": "1.1.2",
-            "version_normalized": "1.1.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/automadcms/automad-composer-package-installer.git",
-                "reference": "6cefe27a0b7f6fc3432d08e8eeed9e6f6aac0e8b"
-            },
+            "version": "1.2.0",
+            "version_normalized": "1.2.0.0",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/automadcms/automad-composer-package-installer/zipball/6cefe27a0b7f6fc3432d08e8eeed9e6f6aac0e8b",
-                "reference": "6cefe27a0b7f6fc3432d08e8eeed9e6f6aac0e8b",
-                "shasum": ""
+                "type": "path",
+                "url": "lib/package-installer/stub",
+                "reference": "56a633ce03d3a9a9a1cea4d30b618647f15af2a3"
             },
             "require": {
                 "composer-plugin-api": "^1.0||^2.0"
             },
-            "require-dev": {
-                "composer/composer": "^2.0"
-            },
-            "time": "2020-10-25T21:22:20+00:00",
             "type": "composer-plugin",
             "extra": {
                 "class": "Automad\\Composer\\PackageInstallerPlugin"
@@ -29,13 +19,9 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "Automad\\Composer\\": "src/"
+                    "Automad\\Composer\\": "../../../lib/package-installer/src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
             "authors": [
                 {
                     "name": "Marc Anton Dahmen",
@@ -44,9 +30,9 @@
                 }
             ],
             "description": "A custom composer installer for Automad packages",
-            "support": {
-                "issues": "https://github.com/automadcms/automad-composer-package-installer/issues",
-                "source": "https://github.com/automadcms/automad-composer-package-installer/tree/1.1.2"
+            "transport-options": {
+                "symlink": false,
+                "relative": true
             },
             "install-path": "../automad/package-installer"
         },

@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'automad/automad',
-        'pretty_version' => '2.0.0-beta.78',
-        'version' => '2.0.0.0-beta78',
-        'reference' => 'e35e5caddb6dd02388f1e84bd295c21ade1779c3',
+        'pretty_version' => '2.0.0-beta.79',
+        'version' => '2.0.0.0-beta79',
+        'reference' => '78c9cf781c05e769409022f43cf9efe4f0eb0423',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,18 +11,18 @@
     ),
     'versions' => array(
         'automad/automad' => array(
-            'pretty_version' => '2.0.0-beta.78',
-            'version' => '2.0.0.0-beta78',
-            'reference' => 'e35e5caddb6dd02388f1e84bd295c21ade1779c3',
+            'pretty_version' => '2.0.0-beta.79',
+            'version' => '2.0.0.0-beta79',
+            'reference' => '78c9cf781c05e769409022f43cf9efe4f0eb0423',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'automad/package-installer' => array(
-            'pretty_version' => '1.1.2',
-            'version' => '1.1.2.0',
-            'reference' => '6cefe27a0b7f6fc3432d08e8eeed9e6f6aac0e8b',
+            'pretty_version' => '1.2.0',
+            'version' => '1.2.0.0',
+            'reference' => '56a633ce03d3a9a9a1cea4d30b618647f15af2a3',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/../automad/package-installer',
             'aliases' => array(),

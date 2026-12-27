@@ -1,8 +1,8 @@
 {
     "name": "automad/package-installer",
     "description": "A custom composer installer for Automad packages",
+    "version": "1.2.0",
     "type": "composer-plugin",
-    "license": "MIT",
     "authors": [
         {
             "name": "Marc Anton Dahmen",
@@ -11,15 +11,14 @@
         }
     ],
     "autoload": {
-        "psr-4": {"Automad\\Composer\\": "src/"}
+        "psr-4": {
+            "Automad\\Composer\\": "../../../lib/package-installer/src/"
+        }
     },
     "extra": {
         "class": "Automad\\Composer\\PackageInstallerPlugin"
     },
     "require": {
         "composer-plugin-api": "^1.0||^2.0"
-    },
-    "require-dev": {
-        "composer/composer": "^2.0"
     }
 }

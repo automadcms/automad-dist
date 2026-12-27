@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Automad\\Composer\\' => array($vendorDir . '/automad/package-installer/src'),
+    'Automad\\Composer\\' => array($baseDir . '/lib/package-installer/src'),
 );
